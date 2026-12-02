@@ -1,31 +1,28 @@
-import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import DOMPurify from "dompurify";
 import { useRegister } from "../hooks/useRegister.js";
+import { useValidatedForm } from "../hooks/useValidatedForm.js";
+import FieldHint from "../components/FieldHint.jsx";
+import { RULES } from "../utils/validation.js";
+
+const FIELD_RULES = { name: RULES.name, email: RULES.email, password: RULES.newPassword };
+
+const inputClasses =
+  "w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
 
 export default function Register() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [name, setName] = useState("");
+  const { values, errors, handleChange, handleBlur, validateAll } = useValidatedForm(
+    FIELD_RULES,
+    { name: "", email: "", password: "" },
+  );
   const registerMutation = useRegister();
   const navigate = useNavigate();
 
-  function handleEmailChange(e) {
-    setEmail(DOMPurify.sanitize(e.target.value));
-  }
-
-  function handlePasswordChange(e) {
-    setPassword(DOMPurify.sanitize(e.target.value));
-  }
-
-  function handleNameChange(e) {
-    setName(DOMPurify.sanitize(e.target.value));
-  }
-
   function handleSubmit(e) {
     e.preventDefault();
+    if (!validateAll()) return;
+
     registerMutation.mutate(
-      { email, password, name },
+      { email: values.email.trim(), password: values.password, name: values.name.trim() },
       { onSuccess: () => navigate("/") }
     );
   }
@@ -35,34 +32,56 @@ export default function Register() {
       <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow">
         <h1 className="mb-4 text-xl font-semibold text-taupe-950">Sign Up</h1>
 
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Name"
-            value={name}
-            onChange={handleNameChange}
-            maxLength={100}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={handleEmailChange}
-            required
-            maxLength={254}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={handlePasswordChange}
-            required
-            minLength={8}
-            maxLength={15}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+          <div>
+            <input
+              type="text"
+              name="name"
+              placeholder="Name"
+              value={values.name}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              maxLength={100}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby="name-hint"
+              className={inputClasses}
+            />
+            <FieldHint id="name-hint" help={FIELD_RULES.name.help} error={errors.name} />
+          </div>
+          <div>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              value={values.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              maxLength={254}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby="email-hint"
+              className={inputClasses}
+            />
+            <FieldHint id="email-hint" help={FIELD_RULES.email.help} error={errors.email} />
+          </div>
+          <div>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={values.password}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              maxLength={15}
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby="password-hint"
+              className={inputClasses}
+            />
+            <FieldHint
+              id="password-hint"
+              help={FIELD_RULES.password.help}
+              error={errors.password}
+            />
+          </div>
           <button
             type="submit"
             disabled={registerMutation.isPending}

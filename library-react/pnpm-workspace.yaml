@@ -14,3 +14,4 @@ allowBuilds:
   bcrypt: true
   "@swc/core": true
   esbuild: true
+  '@anthropic-ai/claude-code': true

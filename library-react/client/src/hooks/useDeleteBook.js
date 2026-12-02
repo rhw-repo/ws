@@ -7,8 +7,6 @@ export function useDeleteBook() {
 
   return useMutation({
     mutationFn: deleteBookRequest,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["books"] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["books"] }),
   });
 }

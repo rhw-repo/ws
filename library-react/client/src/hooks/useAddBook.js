@@ -6,8 +6,6 @@ export function useAddBook() {
 
   return useMutation({
     mutationFn: addBookRequest,
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["books"] });
-    },
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["books"] }),
   });
 }

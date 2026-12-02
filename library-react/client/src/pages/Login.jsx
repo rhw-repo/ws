@@ -1,26 +1,28 @@
-import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import DOMPurify from "dompurify";
 import { useLogin } from "../hooks/useLogin.js";
+import { useValidatedForm } from "../hooks/useValidatedForm.js";
+import FieldHint from "../components/FieldHint.jsx";
+import { RULES } from "../utils/validation.js";
+
+const FIELD_RULES = { email: RULES.email, password: RULES.password };
+
+const inputClasses =
+  "w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500";
 
 export default function Login() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const { values, errors, handleChange, handleBlur, validateAll } = useValidatedForm(
+    FIELD_RULES,
+    { email: "", password: "" },
+  );
   const loginMutation = useLogin();
   const navigate = useNavigate();
 
-  function handleEmailChange(e) {
-    setEmail(DOMPurify.sanitize(e.target.value));
-  }
-
-  function handlePasswordChange(e) {
-    setPassword(DOMPurify.sanitize(e.target.value));
-  }
-
   function handleSubmit(e) {
     e.preventDefault();
+    if (!validateAll()) return;
+
     loginMutation.mutate(
-      { email, password },
+      { email: values.email.trim(), password: values.password },
       { onSuccess: () => navigate("/") }
     );
   }
@@ -30,26 +32,37 @@ export default function Login() {
       <div className="w-full max-w-sm rounded-lg bg-white p-6 shadow">
         <h1 className="mb-4 text-xl font-semibold text-taupe-950">Log In</h1>
 
-        <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-          <input
-            type="email"
-            placeholder="Email"
-            value={email}
-            onChange={handleEmailChange}
-            required
-            maxLength={254}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
-          <input
-            type="password"
-            placeholder="Password"
-            value={password}
-            onChange={handlePasswordChange}
-            required
-            minLength={8}
-            maxLength={15}
-            className="w-full rounded-md border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
-          />
+        <form className="flex flex-col gap-4" onSubmit={handleSubmit} noValidate>
+          <div>
+            <input
+              type="email"
+              name="email"
+              placeholder="Email"
+              value={values.email}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              maxLength={254}
+              aria-invalid={Boolean(errors.email)}
+              aria-describedby="email-hint"
+              className={inputClasses}
+            />
+            <FieldHint id="email-hint" error={errors.email} />
+          </div>
+          <div>
+            <input
+              type="password"
+              name="password"
+              placeholder="Password"
+              value={values.password}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              maxLength={15}
+              aria-invalid={Boolean(errors.password)}
+              aria-describedby="password-hint"
+              className={inputClasses}
+            />
+            <FieldHint id="password-hint" error={errors.password} />
+          </div>
           <button
             type="submit"
             disabled={loginMutation.isPending}

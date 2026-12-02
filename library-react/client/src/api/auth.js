@@ -1,3 +1,5 @@
+import { readError } from "./readError.js";
+
 const API_URL = import.meta.env.VITE_API_URL;
 
 export async function fetchCurrentUser() {
@@ -14,8 +16,8 @@ export async function loginRequest(email, password) {
     credentials: "include",
     body: JSON.stringify({ email, password }),
   });
+  if (!res.ok) throw new Error(await readError(res, "Login failed"));
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Login failed");
   return data.user;
 }
 
@@ -26,8 +28,8 @@ export async function registerRequest(email, password, name) {
     credentials: "include",
     body: JSON.stringify({ email, password, name }),
   });
+  if (!res.ok) throw new Error(await readError(res, "Registration failed"));
   const data = await res.json();
-  if (!res.ok) throw new Error(data.error || "Registration failed");
   return data.user;
 }
 

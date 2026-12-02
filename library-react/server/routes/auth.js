@@ -6,6 +6,8 @@ import { validate } from "../middleware/validate.js";
 
 const router = express.Router();
 
+// These rules and messages match client/src/utils/validation.js, so keep the two in step.
+
 // POST /auth/register
 router.post(
   "/register",
@@ -14,11 +16,26 @@ router.post(
       .trim()
       .normalizeEmail()
       .isEmail()
-      .withMessage("A valid email is required"),
+      .withMessage("Enter a valid email address, like name@example.com."),
+    // Passwords are not sanitized (OWASP): they are only hashed, never displayed.
     body("password")
+      .isString()
+      .withMessage("Password must be 8–15 characters.")
+      .bail()
       .isLength({ min: 8, max: 15 })
-      .withMessage("Password must be 8-15 characters"),
-    body("name").optional().trim().escape().isLength({ max: 100 }),
+      .withMessage("Password must be 8–15 characters."),
+    // Reject markup rather than escaping it, so names like O'Brien are stored as typed.
+    body("name")
+      .optional()
+      .isString()
+      .withMessage("Name must be text.")
+      .bail()
+      .trim()
+      .isLength({ max: 100 })
+      .withMessage("Name can be up to 100 characters.")
+      .not()
+      .matches(/[<>]/)
+      .withMessage("Names can't include < or >."),
   ],
   validate,
   async (req, res) => {
@@ -51,8 +68,8 @@ router.post(
       .trim()
       .normalizeEmail()
       .isEmail()
-      .withMessage("A valid email is required"),
-    body("password").notEmpty().withMessage("Password is required"),
+      .withMessage("Enter a valid email address, like name@example.com."),
+    body("password").notEmpty().withMessage("Password is required."),
   ],
   validate,
   async (req, res) => {
