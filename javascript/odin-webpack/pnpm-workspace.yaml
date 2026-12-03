@@ -2,10 +2,14 @@ blockExoticSubdeps: true
 minimumReleaseAge: 5770
 trustPolicy: no-downgrade
 overrides:
-  "launch-editor": ">=2.14.2"
-  "qs": ">=6.16.1"
-  "fast-uri": ">=3.1.9"
-  "body-parser": ">=2.4.0"
+  "launch-editor": "^2.14.2"
+  "qs": "^6.16.1"
+  "fast-uri": "^3.1.9"
+  "body-parser": "^2.4.0"
+  "http-proxy-middleware": "^4.2.2"
+  "cross-spawn": "^7.1.0"
+  "ws": "^8.23.0"
+  "terser": "^5.51.3"
 allowBuilds:
   "esbuild": true
   "sqlite3": true
