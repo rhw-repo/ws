@@ -5,6 +5,7 @@ overrides:
   "@babel/plugin-transform-modules-systemjs": "^7.29.4"
   "semver": ">=7.8.5"
   "minimatch": ">=11.0.1"
+  "glob": ">=13.0.7"
 allowBuilds:
   "@parcel/watcher": true
   "unrs-resolver": true
