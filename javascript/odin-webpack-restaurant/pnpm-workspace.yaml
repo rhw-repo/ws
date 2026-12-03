@@ -5,6 +5,11 @@ minimumReleaseAge: 5700
 trustPolicy: no-downgrade
 
 overrides:
-  "launch-editor": ">=2.14.2"
-  "qs": ">=6.16.1"
-  "fast-uri": ">=3.1.9"
+  "launch-editor": "^2.14.2"
+  "qs": "^6.16.1"
+  "fast-uri": "^3.1.9"
+  "http-proxy-middleware": "^4.2.1"
+  "cross-spawn": "^7.1.0"
+  "body-parser": "^2.4.0"
+  "ws": "^8.23.0"
+  "terser": "^5.51.3"
