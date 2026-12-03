@@ -7,6 +7,7 @@ MERN book-list demo for the Chingu staff team, deployed on Railway as two servic
 - Cross-origin session-cookie auth: don't change the cookie (`secure`, `sameSite: "none"`), CORS `credentials`, or client `credentials: "include"` settings. `CLIENT_URL` must exactly match the client's URL.
 - Every book query is scoped by `{ userId: req.userId }`.
 - Form input goes through `DOMPurify.sanitize` before state or server. Keep it.
+- Never expose exception details (stack traces, raw error messages) or where secrets are stored, in responses, logs or UI. Return a generic `{ error: "message" }`.
 - New mutations invalidate/update the `["books"]` / `["currentUser"]` query keys.
 
 ## Dependency maintenance
