@@ -1,7 +1,3 @@
-packages:
-  - "client"
-  - "server"
-
 minimumReleaseAge: 2880
 trustPolicy: no-downgrade
 blockExoticSubdeps: true
