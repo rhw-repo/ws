@@ -23,6 +23,8 @@ overrides:
   '@vitest/mocker': '>=4.1.12'
   'qs': '>=6.16.1'
   'glob': '>=14.0.2'
+  'tar': '>=8.0.2'
+  'cross-spawn': '>=7.1.0'
 
 allowBuilds:
   '@parcel/watcher': true
