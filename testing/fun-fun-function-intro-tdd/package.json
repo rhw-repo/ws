@@ -11,6 +11,6 @@
     "watch": "jest --watch *.js"
   },
   "devDependencies": {
-    "jest": "^30.3.0"
+    "jest": "^30.5.2"
   }
 }
