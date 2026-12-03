@@ -5,10 +5,10 @@ minimumReleaseAge: 5700
 trustPolicy: no-downgrade
 
 overrides:
-  "brace-expansion": ">=5.0.11"
-  "minimatch": ">=11.0.1"
-  "semver": ">=7.8.5"
-  "zod": ">=4.6.6"
-  "cross-spawn": ">=7.1.0"
+  "brace-expansion": "^5.0.11"
+  "minimatch": "^11.0.1"
+  "semver": "^7.8.5"
+  "zod": "^4.6.6"
+  "cross-spawn": "^8.0.0"
 allowBuilds:
   esbuild: true
