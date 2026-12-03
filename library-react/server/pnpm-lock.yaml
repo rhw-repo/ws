@@ -5,10 +5,10 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
-  proxy-addr: '>=2.0.8'
-  body-parser: '>=2.4.0'
-  qs: '>=6.16.1'
-  minimatch: '>=11.0.1'
+  proxy-addr: ^2.0.8
+  body-parser: ^2.4.0
+  qs: ^6.16.1
+  minimatch: ^11.0.1
 
 importers:
 
